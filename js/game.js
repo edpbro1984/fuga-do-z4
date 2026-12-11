@@ -238,12 +238,12 @@ function startRound() {
 
   document.querySelectorAll('.club-node').forEach(el => el.remove());
 
-  // posições sorteadas a cada rodada (nenhum time começa sempre lá em cima)
+  // todos começam juntos lá no topo (2 fileiras intercaladas, ordem sorteada)
   const slots = shuffle(CLUBS_DATA.map((_, i) => i));
   clubs = CLUBS_DATA.map((data, idx) => {
-    const s = slots[idx], col = s % 4, row = Math.floor(s / 4);
-    const xPct = 14 + col * 24 + (Math.random() * 4 - 2);
-    const yPct = 24 + row * 12 + (Math.random() * 3 - 1.5);
+    const s = slots[idx], col = s % 6, row = Math.floor(s / 6);
+    const xPct = (row ? 13 + col * 14.8 : 9 + col * 16.4) + (Math.random() * 1.6 - 0.8);
+    const yPct = 17 + row * 6 + (Math.random() * 1.2 - 0.6);
     const node = document.createElement('div');
     node.className = 'club-node';
     node.innerHTML = `
