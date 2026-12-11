@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#070b14">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.json?v=1">
-<link rel="icon" href="icon-192.png?v=1">
-<link rel="apple-touch-icon" href="icon-192.png?v=1">
+<link rel="manifest" href="manifest.json?v=2">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@500;700;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Baloo+2:wght@600;800&display=swap">
@@ -228,7 +228,9 @@
     width: 100%;
     overflow: hidden;
     z-index: 5;
+    background: repeating-linear-gradient(180deg, #237a3e 0 8.33%, #1d6a35 8.33% 16.66%);
   }
+  #pitch { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
   .zone-line {
     position: absolute;
@@ -239,59 +241,52 @@
     font-weight: 800;
     letter-spacing: 1px;
     padding: 2px 10px;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.7);
+    text-shadow: 0 1px 3px rgba(0,0,0,.9);
     pointer-events: none;
+    z-index: 1;
   }
 
-  .zone-g4 { top: 8%; border-color: rgba(16, 185, 129, 0.3); color: rgba(52, 211, 153, 0.6); }
-  .zone-mid { top: 44%; }
+  .zone-g4 { top: 8%; border-color: rgba(110, 231, 183, 0.55); color: #a7f3d0; }
+  .zone-mid { top: 50%; border-top-color: transparent; }
 
   #z4-danger-zone {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
-    height: 19%;
-    background: linear-gradient(180deg, rgba(220, 38, 38, 0.25) 0%, rgba(153, 27, 27, 0.85) 100%);
-    border-top: 2px solid #ef4444;
-    box-shadow: 0 -10px 30px rgba(239, 68, 68, 0.35);
+    height: 9.5%;
+    background: linear-gradient(180deg, rgba(220, 38, 38, 0.55) 0%, rgba(153, 27, 27, 0.92) 100%);
+    border-top: 3px solid #ef4444;
+    box-shadow: 0 -8px 22px rgba(239, 68, 68, 0.4);
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: center;
     align-items: center;
-    padding-bottom: 8px;
+    gap: 1px;
+    padding: 2px 6px;
+    overflow: hidden;
     z-index: 2;
     pointer-events: none;
   }
 
-  .z4-hazard-tape {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 8px;
-    background: repeating-linear-gradient(
-      -45deg,
-      #ef4444,
-      #ef4444 10px,
-      #450a0a 10px,
-      #450a0a 20px
-    );
-  }
-
   .z4-title {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
-    color: #fecaca;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: #fee2e2;
     letter-spacing: 2px;
     text-shadow: 0 2px 8px rgba(0,0,0,0.8);
   }
 
   .z4-sub {
-    font-size: 10px;
-    color: #fca5a5;
-    font-weight: 600;
+    font-size: 9.5px;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: #fecaca;
+    font-weight: 700;
   }
 
   .club-node {
@@ -449,7 +444,7 @@
 
   #event-banner {
     position: absolute;
-    top: 14%;
+    top: 150px;
     left: 50%;
     transform: translateX(-50%) scale(0.9);
     background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
@@ -474,7 +469,7 @@
 
   #chat-feed {
     position: absolute;
-    bottom: 20.5%;
+    bottom: calc(9.5% + 40px);
     left: 10px;
     width: 68%;
     max-height: 110px;
@@ -638,7 +633,7 @@
 
   .gift-row {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 5px;
   }
 
@@ -695,7 +690,7 @@
     cursor: pointer;
   }
 
-  /* ===== Fuga do Z-4 (fz4-v1): ajustes para celular 9:16 (Galaxy A17) ===== */
+  /* ===== Fuga do Z-4 (fz4-v2): ajustes para celular 9:16 (Galaxy A17) ===== */
   html, body { height: 100%; }
   body { min-height: 100vh; min-height: 100dvh; touch-action: manipulation; }
   header { padding-top: max(12px, env(safe-area-inset-top)); }
@@ -770,6 +765,97 @@
   .x-simbtn { position: fixed; right: max(4px, env(safe-area-inset-right)); top: 42vh; z-index: 40; width: 26px; height: 26px; border: 0; border-radius: 50%; padding: 0; background: rgba(0,0,0,.18); color: #fff; font-size: 13px; line-height: 26px; opacity: .3; cursor: pointer; }
   .x-simbtn.on { opacity: .6; background: rgba(46,204,113,.45); }
   #err { position: fixed; left: 8px; right: 8px; bottom: 60px; z-index: 80; background: #a01828; padding: 8px; border-radius: 8px; font-size: 12px; }
+
+  /* ===== v2 (fz4-v2): escudos reais, campo, Z-4 menor, cartões de presente, campeão ===== */
+  .club-node { width: 70px; height: 66px; justify-content: flex-start; transition: none; }
+  .club-shield { width: 48px; height: 48px; border: 0; border-radius: 0; background: none !important; box-shadow: none; display: block; }
+  .club-shield .crest { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0,0,0,.75)); -webkit-user-drag: none; }
+  .club-shield::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; background: radial-gradient(circle, var(--glow, #fff) 0%, transparent 68%); opacity: 0; transition: opacity .15s; z-index: 0; }
+  .like-badge-mini { z-index: 2; }
+  .club-node.boosted .club-shield { transform: scale(1.24); box-shadow: none; }
+  .club-node.boosted .club-shield::before { --glow: #38bdf8; opacity: .95; }
+  .club-node.liked .club-shield { transform: scale(1.14); box-shadow: none; }
+  .club-node.liked .club-shield::before { --glow: #fb7185; opacity: .9; }
+  .club-node.like-fever .club-shield { box-shadow: none; animation: feverPulse .45s infinite alternate; }
+  .club-node.like-fever .club-shield::before { --glow: #f43f5e; opacity: .85; }
+  .club-node.shielded .club-shield { box-shadow: none; }
+  .club-node.shielded .club-shield::before { --glow: #fbbf24; opacity: .9; }
+  .club-node.shielded::after { top: -8px; right: 0; z-index: 3; }
+  .club-node.in-danger .club-shield { animation: none; }
+  .club-node.in-danger .club-shield::before { --glow: #ef4444; animation: dangerGlow .35s infinite alternate; }
+  @keyframes dangerGlow { from { opacity: .25; } to { opacity: 1; } }
+  .club-node.saved .club-shield::before { --glow: #4ade80; opacity: 1; }
+  .club-node.saved .club-shield { animation: savedPop .6s ease-out; }
+  @keyframes savedPop { 0% { transform: scale(1); } 30% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  .club-tag { margin-top: 2px; font-size: 10px; line-height: 13px; }
+  .club-node.in-danger .club-tag { border-color: #ef4444; }
+  .club-node.eliminated { z-index: 1; opacity: .3; }
+  .float-callout.big { font-size: 19px; letter-spacing: 1px; text-shadow: 0 2px 8px rgba(0,0,0,1), 0 0 12px currentColor; }
+  .fx-ring { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 3px solid #fff; border-radius: 50%; pointer-events: none; z-index: 18; animation: fxRing .7s ease-out forwards; }
+  @keyframes fxRing { from { transform: scale(.6); opacity: 1; } to { transform: scale(4.2); opacity: 0; } }
+  .fx-spark { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; pointer-events: none; z-index: 18; box-shadow: 0 0 6px currentColor; animation: fxSpark .65s ease-out forwards; }
+  @keyframes fxSpark { from { transform: translate(0,0) scale(1); opacity: 1; } to { transform: translate(var(--sx), var(--sy)) scale(.4); opacity: 0; } }
+  .chat-msg.saved { border-left-color: #4ade80; }
+  /* cartões de presente (Guerra de Cores): faixas no alto da arena, atravessam da esquerda p/ direita */
+  #gift-lanes { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 22; pointer-events: none; }
+  .gcard { position: absolute; left: 0; height: 42px; will-change: transform; animation: gcross 10s linear forwards; }
+  @keyframes gcross { from { transform: translateX(-100%); } to { transform: translateX(var(--aw)); } }
+  .gc-in { display: flex; align-items: center; gap: 7px; height: 42px; padding: 0 12px 0 4px; border-radius: 21px; border: 2px solid var(--tc); background: rgba(12,14,34,.9); background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 85%, transparent) 0%, rgba(12,14,34,.92) 42%, rgba(12,14,34,.82) 100%); box-shadow: 0 4px 12px rgba(0,0,0,.55); white-space: nowrap; }
+  .gc-av { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--tc); background: #334155; overflow: hidden; display: grid; place-items: center; font: 800 15px 'Chakra Petch', sans-serif; color: #fff; }
+  .gc-av img { width: 100%; height: 100%; object-fit: cover; }
+  .gc-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .gc-nm { font-size: 12.5px; font-weight: 900; color: #fff; max-width: 150px; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000; }
+  .gc-gf { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--tc); }
+  .gc-gf em { font-style: normal; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+  .gc-gf i { font-style: normal; color: #e2e8f0; }
+  .gc-gi { width: 16px; height: 16px; object-fit: contain; }
+  .gc-crest { width: 16px; height: 16px; object-fit: contain; filter: drop-shadow(0 1px 1px #000); }
+  .gc-n { font: 700 22px 'Chakra Petch', sans-serif; color: #fff; text-shadow: 0 2px 4px #000; margin-left: 2px; }
+  .gc-n:empty { display: none; }
+  .gcard.combo .gc-in { box-shadow: 0 0 14px var(--cc, #fbbf24), 0 4px 12px rgba(0,0,0,.55); border-color: var(--cc, #fbbf24); }
+  .gcard.combo .gc-n { color: var(--cc, #fbbf24); font-size: 25px; }
+  .gcard.c5 { --cc: #fbbf24; } .gcard.c10 { --cc: #fb923c; } .gcard.c15 { --cc: #fb7185; }
+  .gcard.c20 { --cc: #e879f9; } .gcard.c20 .gc-in { animation: comboHue 1.2s linear infinite; }
+  @keyframes comboHue { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+  /* faixa dos presentes: acima da zona Z-4 */
+  #gift-strip { position: absolute; left: 0; right: 0; bottom: calc(9.5% + 6px); height: 30px; z-index: 11; pointer-events: none; overflow: hidden; }
+  .gs-box { position: absolute; top: 0; left: 0; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 6px; border-radius: 10px; border: 1.5px solid var(--tc); border-color: color-mix(in srgb, var(--tc) 70%, transparent); background: rgba(10,12,30,.62); white-space: nowrap; transform: translateX(-110%); animation: gstrip 40s linear infinite; }
+  .gs-box.on { background: rgba(30,41,59,.9); background: color-mix(in srgb, var(--tc) 35%, rgba(10,12,30,.7)); border-color: var(--tc); border-width: 2px; }
+  .gs-e { font-size: 17px; }
+  .gs-t { display: flex; flex-direction: column; font-size: 9.5px; line-height: 1.1; color: #fff; font-weight: 700; }
+  .gs-t b { color: var(--tc); font-size: 10.5px; font-weight: 900; }
+  @keyframes gstrip { 0% { transform: translateX(-110%); } 25%, 100% { transform: translateX(var(--aw, 412px)); } }
+  /* tela do campeão */
+  #round-modal { backdrop-filter: none; background: rgba(2, 6, 23, 0.9); padding: 16px; overflow: hidden; }
+  .champ-card { position: relative; z-index: 2; padding: 16px 16px 14px; border-color: rgba(251,191,36,.55); box-shadow: 0 0 40px rgba(251,191,36,.18), 0 20px 50px rgba(0,0,0,.9); }
+  .champ-kicker { font: 700 13px 'Chakra Petch', sans-serif; letter-spacing: 2px; color: #fde68a; }
+  .champ-kicker span { color: #94a3b8; letter-spacing: 1px; margin-left: 4px; }
+  .champ-crest-wrap { position: relative; width: 124px; height: 124px; margin: 10px auto 4px; display: grid; place-items: center; }
+  .champ-crest-wrap::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; background: radial-gradient(circle, rgba(251,191,36,.55), transparent 66%); animation: champGlow 1.4s ease-in-out infinite alternate; }
+  @keyframes champGlow { from { opacity: .55; } to { opacity: 1; } }
+  #champ-crest { position: relative; width: 116px; height: 116px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.8)); animation: champIn .7s cubic-bezier(.34,1.56,.64,1); }
+  #round-modal.show #champ-crest { animation: champIn .7s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes champIn { from { transform: scale(.2) rotate(-25deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+  .champ-card h2 { font-size: 26px; margin: 2px 0 2px; color: #fff; text-shadow: 0 0 14px rgba(251,191,36,.6); }
+  .champ-titles { display: inline-block; font-size: 11px; font-weight: 800; color: #fde68a; background: rgba(251,191,36,.12); border: 1px solid rgba(251,191,36,.4); border-radius: 999px; padding: 2px 10px; }
+  .champ-why { font-size: 11px; color: #94a3b8; margin-top: 6px; }
+  .champ-order { font-size: 11px; color: #cbd5e1; margin-top: 2px; min-height: 14px; }
+  .champ-fans-h { font-size: 11px; font-weight: 800; color: #e2e8f0; margin-top: 10px; text-transform: uppercase; letter-spacing: .5px; }
+  .champ-card .podium-list { margin: 8px 0 10px; gap: 6px; }
+  .fan-row { justify-content: flex-start; gap: 8px; padding: 6px 10px; }
+  .fan-pos { font-size: 16px; }
+  .fan-av { flex: none; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; background: #334155; display: grid; place-items: center; font: 800 13px 'Chakra Petch', sans-serif; border: 2px solid #fbbf24; }
+  .fan-av img { width: 100%; height: 100%; object-fit: cover; }
+  .fan-nm { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fan-pts { color: #10b981; font-size: 12px; }
+  .fan-empty { justify-content: center; color: #94a3b8; font-size: 12px; }
+  .champ-rank { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+  .champ-rank .rk { display: inline-flex; align-items: center; gap: 3px; font: 700 12px 'Chakra Petch', sans-serif; color: #cbd5e1; background: rgba(2,6,23,.6); border-radius: 8px; padding: 3px 7px 3px 4px; }
+  .champ-rank .rk.me { color: #fde68a; outline: 1px solid rgba(251,191,36,.6); }
+  .champ-rank img { width: 18px; height: 18px; object-fit: contain; }
+  #confetti { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+  #confetti i { position: absolute; top: -12px; width: 7px; height: 12px; border-radius: 2px; animation: confFall 3s linear forwards; will-change: transform; }
+  @keyframes confFall { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--dx), 105vh) rotate(var(--r)); opacity: .9; } }
 </style>
 </head>
 <body class="is-entry">
@@ -799,8 +885,8 @@
         <div class="hud-val" id="total-likes-hud" style="color:#fb7185;">0</div>
       </div>
       <div class="hud-card timer-card" id="timer-box">
-        <div class="hud-label">Apito Final</div>
-        <div class="hud-val" id="timer-val">00:45</div>
+        <div class="hud-label" id="round-num">Rodada 1</div>
+        <div class="hud-val" id="timer-val">01:30</div>
       </div>
       <div class="hud-card">
         <div class="hud-label">👑 MVP Torcida</div>
@@ -816,24 +902,33 @@
   </div>
 
   <main id="arena">
+    <canvas id="pitch" aria-hidden="true"></canvas>
     <div class="zone-line zone-g4">ZONA SEGURA • G-4</div>
     <div class="zone-line zone-mid">MEIO DE TABELA</div>
 
     <div id="event-banner">🚀 FLAMENGO RECEBEU TURBO DA TORCIDA!</div>
     <div id="chat-feed"></div>
+    <div id="gift-lanes" aria-live="off"></div>
+    <div id="gift-strip" aria-hidden="true"></div>
 
     <div id="z4-danger-zone">
-      <div class="z4-hazard-tape"></div>
       <div class="z4-title">⚠️ ZONA DE REBAIXAMENTO (Z-4) ⚠️</div>
       <div class="z4-sub">Tocou na linha vermelha = REBAIXADO!</div>
     </div>
 
     <div id="round-modal">
-      <div class="modal-card">
-        <h2>Fim da Rodada!</h2>
-        <p style="font-size: 12px; color: #94a3b8;">Clubes que escaparam do Z-4:</p>
+      <div id="confetti" aria-hidden="true"></div>
+      <div class="modal-card champ-card">
+        <div class="champ-kicker">🏆 CAMPEÃO DA RODADA <span id="champ-round"></span></div>
+        <div class="champ-crest-wrap"><img id="champ-crest" alt=""></div>
+        <h2 id="champ-name">—</h2>
+        <div class="champ-titles" id="champ-titles"></div>
+        <p class="champ-why" id="champ-why"></p>
+        <p class="champ-order" id="champ-order"></p>
+        <div class="champ-fans-h">👑 Torcedores que mais ajudaram</div>
         <div class="podium-list" id="podium-list"></div>
-        <button class="next-btn" id="btn-next-round">Próxima Rodada (Auto em 5s)</button>
+        <div class="champ-rank" id="champ-rank"></div>
+        <button class="next-btn" id="btn-next-round">Próxima Rodada (Auto em 8s)</button>
       </div>
     </div>
   </main>
@@ -862,6 +957,10 @@
       <button class="gift-btn" onclick="triggerSimGift('Leão', 100)">
         🦁 Leão
         <span>+100 + Empurra Z-4</span>
+      </button>
+      <button class="gift-btn" onclick="triggerSimGift('Rosa', 15, 10)">
+        🔁 Combo
+        <span>10 Rosas</span>
       </button>
     </div>
 
@@ -930,6 +1029,9 @@
     <button class="x-btn x-btn--ghost" id="resetRound" type="button">Recomeçar rodada</button>
     <button class="x-btn x-btn--ghost" id="resetMvp" type="button">Zerar MVP e curtidas</button>
   </div>
+  <h3>Títulos dos clubes</h3>
+  <p id="titlesList" style="color:#e2e8f0;line-height:1.5">Nenhum título ainda.</p>
+  <button class="x-btn x-btn--ghost" id="resetTitles" type="button" style="width:100%;margin-top:6px">Zerar títulos</button>
   <p class="x-hint">As opções ficam salvas neste aparelho.</p>
 
   <h3>Como usar</h3>
@@ -937,6 +1039,7 @@
     <li>Na tela de entrada, preencha seu @ e a chave do Euler Stream e toque em <b>Conectar à live e começar</b>.</li>
     <li>No PC, dá para usar o TikFinity (<a href="https://tikfinity.zerody.one" target="_blank" rel="noopener">tikfinity.zerody.one</a>) e clicar em <b>Conectar ao TikFinity</b>.</li>
     <li>Quem comenta a sigla (FLA, COR, PAL…) ou o nome do time faz ele subir. A cada 10 curtidas o time do torcedor sobe; 50 curtidas ativam o turbo.</li>
+    <li>A rodada acaba quando sobra um clube só: ele é o campeão. Se o tempo acabar antes, vence o mais alto da tabela.</li>
     <li>Inicie a LIVE.</li>
   </ol>
 </aside>
@@ -965,8 +1068,8 @@
 
 <div id="err" hidden></div>
 <script>window.addEventListener('error',function(e){var b=document.getElementById('err');if(b){b.hidden=false;b.textContent='Erro: '+(e.message||e);}});</script>
-<script src="js/game.js?v=1"></script>
-<script src="js/live.js?v=1"></script>
-<script>if("serviceWorker" in navigator && location.protocol === "https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=1",{scope:"./"}).catch(function(){});});}</script>
+<script src="js/game.js?v=2"></script>
+<script src="js/live.js?v=2"></script>
+<script>if("serviceWorker" in navigator && location.protocol === "https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=2",{scope:"./"}).catch(function(){});});}</script>
 </body>
 </html>
