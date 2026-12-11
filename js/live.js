@@ -215,6 +215,7 @@
       base.giftId = body.giftId || body.gift_id || get(body, ["gift", "id"]) || get(body, ["giftDetails", "id"]);
       base.repeatCount = body.repeatCount || body.repeat_count || 1;
       base.repeatEnd = body.repeatEnd !== undefined && body.repeatEnd !== null ? body.repeatEnd : body.repeat_end;
+      base.giftPictureUrl = body.giftPictureUrl || get(body, ["giftDetails", "giftImage", "giftPictureUrl"]) || get(body, ["giftDetails", "icon", "urlList", 0]) || get(body, ["giftDetails", "icon", "url_list", 0]) || get(body, ["giftDetails", "image", "urlList", 0]) || get(body, ["gift", "image", "url_list", 0]) || get(body, ["gift", "image", "urlList", 0]) || get(body, ["gift", "icon", "url_list", 0]) || get(body, ["gift", "icon", "urlList", 0]) || get(body, ["extendedGiftInfo", "image", "url_list", 0]) || get(body, ["extendedGiftInfo", "icon", "url_list", 0]);
       base.giftType = body.giftType || get(body, ["giftDetails", "giftType"]) || get(body, ["gift", "type"]);
       base.diamondCount = body.diamondCount || body.diamond_count || get(body, ["giftDetails", "diamondCount"]) || get(body, ["giftDetails", "diamond_count"]) || get(body, ["gift", "diamondCount"]) || get(body, ["gift", "diamond_count"]) || get(body, ["extendedGiftInfo", "diamond_count"]) || get(body, ["extendedGiftInfo", "diamondCount"]) || 0;
       logEvent("EU", "gift", who + " " + (base.giftName || base.giftId || "?") + " x" + base.repeatCount + (base.repeatEnd ? " (fim)" : ""));
