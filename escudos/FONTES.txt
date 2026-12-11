@@ -1,0 +1,14 @@
+Escudos baixados da Wikipédia/Wikimedia Commons em 10/12/2026, reduzidos para 128x128 PNG transparente.
+São marcas registradas dos clubes (uso só ilustrativo no jogo).
+FLA: https://commons.wikimedia.org/wiki/File:Clube_de_Regatas_do_Flamengo_logo.svg
+COR: https://pt.wikipedia.org/wiki/Ficheiro:Corinthians_simbolo.png
+PAL: https://commons.wikimedia.org/wiki/File:Sociedade_Esportiva_Palmeiras_logo_(1_red_star).svg
+SAO: https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_Futebol_Clube_logo_(2022).svg
+VAS: https://pt.wikipedia.org/wiki/Ficheiro:EscudoDoVascoDaGama.svg
+GRE: https://commons.wikimedia.org/wiki/File:Gremio_logo.svg
+INT: https://commons.wikimedia.org/wiki/File:Sport_Club_Internacional_logo.svg
+CRU: https://commons.wikimedia.org/wiki/File:Cruzeiro_Esporte_Clube_(logo).svg
+CAM: https://commons.wikimedia.org/wiki/File:Clube_Atl%C3%A9tico_Mineiro_logo.svg
+SAN: https://commons.wikimedia.org/wiki/File:Santos_Futebol_Clube_logo_(with_two_stars_and_a_golden_crown).svg
+BOT: https://commons.wikimedia.org/wiki/File:Botafogo_de_Futebol_e_Regatas_logo.svg
+FLU: https://commons.wikimedia.org/wiki/File:Fluminense_Football_Club.svg
