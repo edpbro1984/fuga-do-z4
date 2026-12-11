@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#070b14">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.json?v=2">
-<link rel="icon" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" href="icon-192.png?v=2">
+<link rel="manifest" href="manifest.json?v=3">
+<link rel="icon" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icon-192.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@500;700;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Baloo+2:wght@600;800&display=swap">
@@ -690,7 +690,7 @@
     cursor: pointer;
   }
 
-  /* ===== Fuga do Z-4 (fz4-v2): ajustes para celular 9:16 (Galaxy A17) ===== */
+  /* ===== Fuga do Z-4 (fz4-v3): ajustes para celular 9:16 (Galaxy A17) ===== */
   html, body { height: 100%; }
   body { min-height: 100vh; min-height: 100dvh; touch-action: manipulation; }
   header { padding-top: max(12px, env(safe-area-inset-top)); }
@@ -766,7 +766,7 @@
   .x-simbtn.on { opacity: .6; background: rgba(46,204,113,.45); }
   #err { position: fixed; left: 8px; right: 8px; bottom: 60px; z-index: 80; background: #a01828; padding: 8px; border-radius: 8px; font-size: 12px; }
 
-  /* ===== v2 (fz4-v2): escudos reais, campo, Z-4 menor, cartões de presente, campeão ===== */
+  /* ===== v2 (fz4-v3): escudos reais, campo, Z-4 menor, cartões de presente, campeão ===== */
   .club-node { width: 70px; height: 66px; justify-content: flex-start; transition: none; }
   .club-shield { width: 48px; height: 48px; border: 0; border-radius: 0; background: none !important; box-shadow: none; display: block; }
   .club-shield .crest { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0,0,0,.75)); -webkit-user-drag: none; }
@@ -1068,8 +1068,8 @@
 
 <div id="err" hidden></div>
 <script>window.addEventListener('error',function(e){var b=document.getElementById('err');if(b){b.hidden=false;b.textContent='Erro: '+(e.message||e);}});</script>
-<script src="js/game.js?v=2"></script>
-<script src="js/live.js?v=2"></script>
-<script>if("serviceWorker" in navigator && location.protocol === "https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=2",{scope:"./"}).catch(function(){});});}</script>
+<script src="js/game.js?v=3"></script>
+<script src="js/live.js?v=3"></script>
+<script>if("serviceWorker" in navigator && location.protocol === "https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=3",{scope:"./"}).catch(function(){});});}</script>
 </body>
 </html>
