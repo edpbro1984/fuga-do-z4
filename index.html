@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Fuga do Z-4 · Brasileirão Interativo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b14">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json?v=1">
+<link rel="icon" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="icon-192.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@500;700;900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Baloo+2:wght@600;800&display=swap">
+<style>
+
+  :root {
+    --bg-dark: #070b14;
+    --panel-bg: rgba(15, 23, 42, 0.85);
+    --accent-green: #10b981;
+    --accent-gold: #f59e0b;
+    --danger-red: #ef4444;
+    --like-pink: #f43f5e;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #020408;
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  #phone-frame {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 450px;
+    max-height: 850px;
+    background: radial-gradient(circle at 50% 25%, #11223a 0%, #070b14 75%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .stadium-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 12px 14px 8px;
+    background: linear-gradient(180deg, rgba(7, 11, 20, 0.96) 0%, rgba(7, 11, 20, 0.7) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #fca5a5;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: pulseDot 1s infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.8); }
+  }
+
+  .title-box {
+    text-align: center;
+  }
+
+  .title-box h1 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #fff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .title-box span {
+    font-size: 10px;
+    color: var(--accent-gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .controls-top {
+    display: flex;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .icon-btn.active { background: var(--accent-green); color: #022c22; border-color: var(--accent-green); }
+
+  .hud-strip {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .hud-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 5px 8px;
+    text-align: center;
+  }
+
+  .hud-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .hud-val {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .timer-card {
+    border-color: rgba(245, 158, 11, 0.4);
+    background: linear-gradient(180deg, rgba(245, 158, 11, 0.15), rgba(15, 23, 42, 0.9));
+  }
+
+  .timer-card.urgent {
+    border-color: rgba(239, 68, 68, 0.8);
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.25), rgba(15, 23, 42, 0.95));
+    animation: shakeMild 0.4s infinite;
+  }
+
+  @keyframes shakeMild {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+  }
+
+  .legend-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 14px;
+    background: rgba(2, 6, 23, 0.7);
+    font-size: 10px;
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    z-index: 9;
+  }
+
+  .legend-bar b { color: #38bdf8; }
+  .legend-bar .pink-b { color: #fb7185; }
+  .legend-bar span.gift-hint { color: var(--accent-gold); font-weight: 700; }
+
+  #arena {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    z-index: 5;
+  }
+
+  .zone-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 10px;
+    color: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+  }
+
+  .zone-g4 { top: 8%; border-color: rgba(16, 185, 129, 0.3); color: rgba(52, 211, 153, 0.6); }
+  .zone-mid { top: 44%; }
+
+  #z4-danger-zone {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 19%;
+    background: linear-gradient(180deg, rgba(220, 38, 38, 0.25) 0%, rgba(153, 27, 27, 0.85) 100%);
+    border-top: 2px solid #ef4444;
+    box-shadow: 0 -10px 30px rgba(239, 68, 68, 0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .z4-hazard-tape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #ef4444,
+      #ef4444 10px,
+      #450a0a 10px,
+      #450a0a 20px
+    );
+  }
+
+  .z4-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fecaca;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  }
+
+  .z4-sub {
+    font-size: 10px;
+    color: #fca5a5;
+    font-weight: 600;
+  }
+
+  .club-node {
+    position: absolute;
+    width: 62px;
+    height: 62px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    transition: filter 0.15s;
+    will-change: top, left;
+  }
+
+  .club-shield {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+    border: 2.5px solid #fff;
+    position: relative;
+    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .club-node.boosted .club-shield {
+    transform: scale(1.26);
+    box-shadow: 0 0 22px #38bdf8, inset 0 0 8px #fff;
+  }
+
+  .club-node.liked .club-shield {
+    transform: scale(1.16);
+    box-shadow: 0 0 18px var(--like-pink), inset 0 0 6px #fff;
+  }
+
+  .club-node.like-fever .club-shield {
+    border-color: #fb7185;
+    box-shadow: 0 0 22px #f43f5e, 0 0 8px #fda4af;
+    animation: feverPulse 0.45s infinite alternate;
+  }
+
+  @keyframes feverPulse {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.16); }
+  }
+
+  .club-node.shielded::after {
+    content: '🛡️';
+    position: absolute;
+    top: -10px;
+    right: -6px;
+    font-size: 16px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+    animation: floatShield 1s infinite alternate;
+  }
+
+  .like-badge-mini {
+    position: absolute;
+    bottom: -4px;
+    right: -8px;
+    background: var(--like-pink);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 10px;
+    border: 1.5px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    display: none;
+  }
+
+  .club-node.has-likes .like-badge-mini {
+    display: block;
+  }
+
+  .club-node.shielded .club-shield {
+    border-color: #fbbf24;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.9);
+  }
+
+  .club-node.in-danger .club-shield {
+    animation: dangerBlink 0.35s infinite alternate;
+    border-color: #ef4444;
+  }
+
+  @keyframes dangerBlink {
+    from { box-shadow: 0 0 6px #ef4444; }
+    to { box-shadow: 0 0 22px #ef4444, 0 0 8px #fff; }
+  }
+
+  @keyframes floatShield {
+    from { transform: translateY(0); }
+    to { transform: translateY(-4px); }
+  }
+
+  .club-tag {
+    margin-top: 3px;
+    background: rgba(2, 6, 23, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #f8fafc;
+    white-space: nowrap;
+  }
+
+  .club-node.eliminated {
+    opacity: 0.25;
+    filter: grayscale(1);
+    pointer-events: none;
+    transition: all 0.5s ease;
+  }
+
+  .float-callout {
+    position: absolute;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 20;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.95);
+    animation: riseFade 1.1s forwards ease-out;
+    white-space: nowrap;
+  }
+
+  .heart-particle {
+    position: absolute;
+    font-size: 15px;
+    pointer-events: none;
+    z-index: 19;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    animation: heartFloat 1s forwards ease-out;
+  }
+
+  @keyframes heartFloat {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+    50% { opacity: 1; transform: translate(calc(-50% + var(--dx)), -24px) scale(1.15); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx2)), -48px) scale(0.9); }
+  }
+
+  @keyframes riseFade {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+    25% { transform: translate(-50%, -10px) scale(1.1); }
+    100% { opacity: 0; transform: translate(-50%, -36px) scale(0.95); }
+  }
+
+  #event-banner {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+    border: 1.5px solid var(--accent-gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    z-index: 25;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+  }
+
+  #event-banner.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  #chat-feed {
+    position: absolute;
+    bottom: 20.5%;
+    left: 10px;
+    width: 68%;
+    max-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 4px;
+    z-index: 12;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 28%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 28%);
+  }
+
+  .chat-msg {
+    background: rgba(2, 6, 23, 0.72);
+    border-left: 3px solid #38bdf8;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #e2e8f0;
+    animation: slideInLeft 0.2s ease-out;
+  }
+
+  .chat-msg.gift {
+    border-left-color: var(--accent-gold);
+    background: rgba(120, 53, 15, 0.78);
+    color: #fef3c7;
+    font-weight: 700;
+  }
+
+  .chat-msg.like {
+    border-left-color: var(--like-pink);
+    background: rgba(136, 19, 55, 0.68);
+    color: #ffe4e6;
+  }
+
+  .chat-msg.relegated {
+    border-left-color: #ef4444;
+    background: rgba(127, 29, 29, 0.85);
+    color: #fecaca;
+    font-weight: 800;
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  #round-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.88);
+    backdrop-filter: blur(6px);
+    z-index: 40;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+  }
+
+  #round-modal.show { display: flex; }
+
+  .modal-card {
+    background: linear-gradient(180deg, #1e293b, #0f172a);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+  }
+
+  .modal-card h2 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 22px;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .podium-list {
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .podium-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(2, 6, 23, 0.6);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .next-btn {
+    background: var(--accent-green);
+    color: #022c22;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: 900;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  #sim-dock {
+    position: relative;
+    z-index: 30;
+    background: #090d16;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #sim-dock.hidden { display: none; }
+
+  .sim-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .quick-teams {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .quick-teams::-webkit-scrollbar { height: 3px; }
+  .quick-teams::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+  .team-chip {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.1s;
+  }
+
+  .team-chip:active { transform: scale(0.92); background: #334155; }
+
+  .gift-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+
+  .gift-btn {
+    background: linear-gradient(180deg, #1e293b, #0f172a);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fef3c7;
+    padding: 6px 3px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .gift-btn.like-btn {
+    border-color: rgba(244, 63, 94, 0.55);
+    background: linear-gradient(180deg, #4c0519, #1f0710);
+    color: #ffe4e6;
+  }
+
+  .gift-btn:active { transform: scale(0.95); }
+  .gift-btn span { font-size: 9px; color: var(--accent-gold); }
+  .gift-btn.like-btn span { color: #fda4af; }
+
+  .chat-input-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .chat-input-row select, .chat-input-row input {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 12px;
+    outline: none;
+  }
+
+  .chat-input-row input { flex: 1; }
+
+  .send-btn {
+    background: #38bdf8;
+    color: #082f49;
+    border: none;
+    border-radius: 6px;
+    padding: 0 12px;
+    font-weight: 800;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* ===== Fuga do Z-4 (fz4-v1): ajustes para celular 9:16 (Galaxy A17) ===== */
+  html, body { height: 100%; }
+  body { min-height: 100vh; min-height: 100dvh; touch-action: manipulation; }
+  header { padding-top: max(12px, env(safe-area-inset-top)); }
+  /* no celular: tela cheia 9:16, sem a moldura de 450px */
+  @media (max-width: 600px), (pointer: coarse) and (orientation: portrait) {
+    #phone-frame { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; box-shadow: none; }
+    #sim-dock { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  }
+  /* os clubes andam por transform (GPU), não por top/left: mais liso no A17 */
+  .club-node { left: 0; top: 0; transform: translate3d(-200px, -200px, 0); will-change: transform; }
+  /* simulador, botão PAINEL e chat bot só existem no modo "Só testar (sem live)" */
+  body:not(.is-testmode) #sim-dock, body:not(.is-testmode) .test-only, body:not(.is-testmode) .x-simbtn { display: none !important; }
+  body.is-entry #phone-frame { filter: blur(7px) brightness(.6) saturate(1.2); }
+  .live-badge { white-space: nowrap; }
+
+  /* ===== tela de entrada, painel ⚙ (Ajustes), botões laterais: copiados do Luna vs Bolt (lvb-v31) via Defesa da Muralha ===== */
+  :root { --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --ease-out: cubic-bezier(.2,.9,.3,1); }
+  [hidden] { display: none !important; }
+  .x-gear { position: fixed; top: 42vh; left: 8px; width: 44px; height: 44px; border-radius: 14px; border: 3px solid #fff; background: #0f2a1f; color: #fff; font-size: 24px; cursor: pointer; z-index: 40; display: grid; place-items: center; opacity: .85; padding: 0; }
+  .x-gear:hover { opacity: 1; }
+  .x-panel { position: fixed; top: 0; left: 0; bottom: 0; width: min(440px, 100vw); background: rgba(10,16,30,.97); color: #fff; z-index: 50; overflow-y: auto; padding: 20px 22px 40px; font-family: var(--sans); font-size: 14px; transform: translateX(-105%); transition: transform .3s var(--ease-out, ease-out); box-shadow: 0 0 40px rgba(0,0,0,.6); user-select: text; }
+  .x-panel.is-open { transform: none; }
+  .x-panel h2 { font-family: "Baloo 2", var(--sans); font-size: 26px; margin: 0; }
+  .x-panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #9fd8bf; margin: 22px 0 8px; font-weight: 600; }
+  .x-panel label { display: block; margin: 8px 0; color: #e2e8f0; }
+  .x-panel input[type=text], .x-panel input[type=number], .x-panel select { width: 100%; margin-top: 4px; padding: 9px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); color: #fff; font: inherit; min-height: 40px; user-select: text; }
+  .x-panel .x-check { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+  .x-panel .x-check input { width: 20px; height: 20px; flex: none; }
+  .x-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .x-btn { min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 0; background: #fff; color: #0b1324; font: 600 14px var(--sans); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .x-btn--ghost { background: #1e2c45; color: #fff; border: 1px solid #3c5070; }
+  .x-panelhead { display: flex; justify-content: space-between; align-items: center; }
+  .x-close { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #1e2c45; color: #fff; font-size: 22px; cursor: pointer; }
+  .x-status { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+  .x-status i { width: 12px; height: 12px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; }
+  .x-status.is-on i { background: #2ee66b; box-shadow: 0 0 8px #2ee66b; }
+  .x-panel ol { padding-left: 20px; line-height: 1.55; color: #e2e8f0; }
+  .x-panel a { color: #8fe1ff; }
+  .x-panel a.x-btn { color: #0b1324; }
+  .x-hint { color: #94a3b8; font-size: 12px; margin: 6px 0 0; }
+  .x-dot { position: fixed; top: calc(42vh + 54px); left: 22px; width: 16px; height: 16px; border-radius: 50%; background: #ff3b3b; border: 3px solid #fff; z-index: 20; }
+  .x-dot.is-on { background: #2ee66b; }
+  .x-log { margin-top: 8px; max-height: 220px; overflow-y: auto; padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.15); font: 12px/1.5 "Geist Mono", monospace; color: #cbd5e1; }
+  .x-log p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .x-toast { position: fixed; top: 12px; right: 12px; max-width: min(320px, calc(100vw - 90px)); padding: 10px 14px; border-radius: 12px; background: #d9162f; color: #fff; border: 2px solid #fff; font: 600 13px/1.35 var(--sans); z-index: 45; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  body.is-entry .x-gear, body.is-entry .x-dot { visibility: hidden; }
+  .x-gear, .x-dot { transition: opacity .4s; }
+  body.ui-idle .x-gear, body.ui-idle .x-dot { opacity: 0; pointer-events: none; }
+  .x-entry { position: fixed; inset: 0; z-index: 60; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: max(24px, 5vh) 18px 32px; background: radial-gradient(80% 50% at 0% 0%, rgba(16,185,129,.42), transparent 70%), radial-gradient(80% 50% at 100% 100%, rgba(239,68,68,.42), transparent 70%), rgba(4,8,18,.5); color: #fff; text-align: center; }
+  .x-entry__inner { width: 100%; max-width: 460px; margin: auto 0; }
+  .x-entry h1 { margin: 0; font: 800 clamp(34px, 10vw, 58px)/1.02 "Baloo 2", var(--sans); letter-spacing: .5px; filter: drop-shadow(0 5px 0 #0b1324); }
+  .x-entry h1 .x-em { display: inline-block; }
+  .x-grad { background: linear-gradient(90deg, #34d399 0%, #fde68a 45%, #f59e0b 70%, #ef4444 100%); -webkit-background-clip: text; background-clip: text; color: #fde68a; -webkit-text-fill-color: transparent; -webkit-text-stroke: 3px #0b1324; paint-order: stroke fill; }
+  .x-entry__sub { margin: 14px auto 22px; max-width: 380px; font: 600 17px/1.4 "Baloo 2", var(--sans); color: #f1f5f9; text-shadow: 0 2px 0 rgba(11,19,36,.6); }
+  .x-card { text-align: left; padding: 20px 18px; border-radius: 26px; background: rgba(11,19,36,.8); border: 3px solid rgba(255,255,255,.85); box-shadow: 0 10px 0 rgba(11,19,36,.5); font-family: var(--sans); }
+  .x-card label { display: block; margin: 0 0 14px; font: 600 14px var(--sans); color: #e2e8f0; }
+  .x-field { display: flex; gap: 8px; margin-top: 6px; }
+  .x-field input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 2px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); color: #fff; font: 400 16px var(--sans); user-select: text; -webkit-user-select: text; }
+  .x-field input:focus { outline: none; border-color: #fde68a; }
+  .x-eye { flex: none; width: 48px; min-height: 48px; border-radius: 14px; border: 2px solid rgba(255,255,255,.3); background: #1e2c45; color: #fff; font-size: 20px; cursor: pointer; }
+  .x-eye[aria-pressed=true] { background: #2d4166; }
+  .x-go { width: 100%; min-height: 60px; margin-top: 4px; border-radius: 18px; border: 3px solid #fff; background-color: #ffc61a; background-image: linear-gradient(#ffe86b, #ffb400); color: #0b1324; font: 800 20px/1.1 "Baloo 2", var(--sans); cursor: pointer; box-shadow: 0 6px 0 #a86a00; }
+  .x-go:active { transform: translateY(3px); box-shadow: 0 3px 0 #a86a00; }
+  .x-go:disabled { opacity: .7; cursor: wait; }
+  .x-entry__status { min-height: 20px; margin: 12px 0 0; text-align: center; font: 600 14px/1.35 var(--sans); color: #e2e8f0; }
+  .x-entry__status.is-err { color: #ff6b81; }
+  .x-entry__status.is-ok { color: #6dffa0; }
+  .x-test { width: 100%; min-height: 54px; margin-top: 18px; border-radius: 18px; border: 3px solid #fff; background: #12324a; color: #fff; font: 800 18px "Baloo 2", var(--sans); cursor: pointer; }
+  .x-test:hover { background: #18405e; }
+  .x-alt { min-height: 44px; margin-top: 8px; padding: 0 10px; border: 0; background: none; color: #8fe1ff; font: 600 14px var(--sans); text-decoration: underline; cursor: pointer; }
+  .x-entry__note { margin: 6px 0 0; font: 400 12px/1.4 var(--sans); color: #cbd5e1; }
+  .x-simbtn { position: fixed; right: max(4px, env(safe-area-inset-right)); top: 42vh; z-index: 40; width: 26px; height: 26px; border: 0; border-radius: 50%; padding: 0; background: rgba(0,0,0,.18); color: #fff; font-size: 13px; line-height: 26px; opacity: .3; cursor: pointer; }
+  .x-simbtn.on { opacity: .6; background: rgba(46,204,113,.45); }
+  #err { position: fixed; left: 8px; right: 8px; bottom: 60px; z-index: 80; background: #a01828; padding: 8px; border-radius: 8px; font-size: 12px; }
+</style>
+</head>
+<body class="is-entry">
+
+<div id="phone-frame">
+  <div class="stadium-grid"></div>
+
+  <header>
+    <div class="top-row">
+      <div class="live-badge">
+        <div class="live-dot"></div>
+        <span>AO VIVO<span id="viewer-wrap"> • <span id="viewer-count">1.4K</span></span></span>
+      </div>
+      <div class="title-box">
+        <span>Brasileirão Interativo</span>
+        <h1>FUGA DO Z-4</h1>
+      </div>
+      <div class="controls-top">
+        <button class="icon-btn" id="btn-sound" title="Ativar/Desativar Áudio">🔇 SOM</button>
+        <button class="icon-btn active test-only" id="btn-toggle-sim" title="Ocultar painel de teste">🎛️ PAINEL</button>
+      </div>
+    </div>
+
+    <div class="hud-strip">
+      <div class="hud-card">
+        <div class="hud-label">❤️ Curtidas Live</div>
+        <div class="hud-val" id="total-likes-hud" style="color:#fb7185;">0</div>
+      </div>
+      <div class="hud-card timer-card" id="timer-box">
+        <div class="hud-label">Apito Final</div>
+        <div class="hud-val" id="timer-val">00:45</div>
+      </div>
+      <div class="hud-card">
+        <div class="hud-label">👑 MVP Torcida</div>
+        <div class="hud-val" id="mvp-name">@torcedor_10</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="legend-bar">
+    <span>💬 Sigla = <b>+Sobe</b></span>
+    <span>❤️ 10 Likes = <b class="pink-b">+Sobe (50x Turbo)</b></span>
+    <span class="gift-hint">🎁 Presente = Escudo/Ataque</span>
+  </div>
+
+  <main id="arena">
+    <div class="zone-line zone-g4">ZONA SEGURA • G-4</div>
+    <div class="zone-line zone-mid">MEIO DE TABELA</div>
+
+    <div id="event-banner">🚀 FLAMENGO RECEBEU TURBO DA TORCIDA!</div>
+    <div id="chat-feed"></div>
+
+    <div id="z4-danger-zone">
+      <div class="z4-hazard-tape"></div>
+      <div class="z4-title">⚠️ ZONA DE REBAIXAMENTO (Z-4) ⚠️</div>
+      <div class="z4-sub">Tocou na linha vermelha = REBAIXADO!</div>
+    </div>
+
+    <div id="round-modal">
+      <div class="modal-card">
+        <h2>Fim da Rodada!</h2>
+        <p style="font-size: 12px; color: #94a3b8;">Clubes que escaparam do Z-4:</p>
+        <div class="podium-list" id="podium-list"></div>
+        <button class="next-btn" id="btn-next-round">Próxima Rodada (Auto em 5s)</button>
+      </div>
+    </div>
+  </main>
+
+  <section id="sim-dock">
+    <div class="sim-header">
+      <span>Simulador de Live (Clique para testar)</span>
+      <span id="auto-bot-status" style="color: #10b981; cursor: pointer;">● Chat Bot: ON</span>
+    </div>
+
+    <div class="quick-teams" id="quick-teams-bar"></div>
+
+    <div class="gift-row">
+      <button class="gift-btn like-btn" onclick="triggerSimLike()">
+        ❤️ Curtir (10x)
+        <span>+3 Sobe / 50x Turbo</span>
+      </button>
+      <button class="gift-btn" onclick="triggerSimGift('Rosa', 15)">
+        🌹 Rosa
+        <span>+15 Impulso</span>
+      </button>
+      <button class="gift-btn" onclick="triggerSimGift('Casquinha', 40)">
+        🍦 Casquinha
+        <span>+40 + Escudo</span>
+      </button>
+      <button class="gift-btn" onclick="triggerSimGift('Leão', 100)">
+        🦁 Leão
+        <span>+100 + Empurra Z-4</span>
+      </button>
+    </div>
+
+    <div class="chat-input-row">
+      <select id="sim-target-team"></select>
+      <input type="text" id="sim-chat-input" placeholder="Digite a sigla (ex: FLA, COR, PAL)..." />
+      <button class="send-btn" id="btn-send-chat">Enviar</button>
+    </div>
+  </section>
+</div>
+
+
+<button class="x-gear" id="gear" type="button" aria-label="Abrir ajustes">⚙</button>
+<span class="x-dot" id="connDot" title="Desconectado"></span>
+<button type="button" class="x-simbtn" id="simBtn" title="Chat Bot do teste (liga/desliga)" aria-label="Chat Bot do teste">🤖</button>
+<aside class="x-panel" id="panel" aria-label="Ajustes">
+  <div class="x-panelhead">
+    <h2>Ajustes</h2>
+    <button class="x-close" id="closePanel" type="button" aria-label="Fechar">✕</button>
+  </div>
+
+  <h3>Outros jogos</h3>
+  <div class="x-row">
+    <a class="x-btn" href="https://edpbro1984.github.io/guerra-pelo-trono/" style="text-align:center;text-decoration:none">⚔️ Guerra pelo Trono</a>
+    <a class="x-btn" href="https://edpbro1984.github.io/guerra-moderna/" style="text-align:center;text-decoration:none">🪖 Guerra Moderna</a>
+    <a class="x-btn" href="https://edpbro1984.github.io/luna-vs-bolt/" style="text-align:center;text-decoration:none">🤖 Luna vs Bolt</a>
+    <a class="x-btn" href="https://edpbro1984.github.io/guerra-de-cores/" style="text-align:center;text-decoration:none">🎨 Guerra de Cores</a>
+  </div>
+
+  <h3>Presentes recebidos</h3>
+  <div id="ghSum" style="color:#e2e8f0;line-height:1.5">Nenhum ainda.</div>
+  <div id="ghList" style="max-height:260px;overflow-y:auto;margin-top:8px;font-size:13px;line-height:1.5;color:#e2e8f0"></div>
+  <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" id="ghCsv" style="min-height:40px;padding:0 14px;border-radius:10px;border:0;background:#8fe1ff;color:#0b1324;font-weight:700">Baixar planilha</button><button type="button" id="ghClear" style="min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff">Apagar histórico</button></p>
+
+  <h3>Live (Euler Stream)</h3>
+  <div class="x-status" id="euStatus"><i></i><span id="euStatusText">Não conectado</span></div>
+  <button class="x-btn" id="reopenEntry" type="button" style="width:100%">Trocar conta / reconectar</button>
+  <button class="x-btn" id="quitGame" type="button" style="width:100%;margin-top:10px;background:#ff1f3d;color:#fff">Sair do jogo</button>
+
+  <h3 id="tfSec">TikFinity</h3>
+  <div class="x-status" id="status"><i></i><span id="statusText">Desconectado</span></div>
+  <button class="x-btn" id="connectBtn" type="button" style="width:100%">Conectar ao TikFinity</button>
+  <label class="x-check"><input type="checkbox" id="autoRe" checked /> Reconectar automaticamente (a cada 3 s)</label>
+  <label>Endereço WebSocket <input type="text" id="wsUrl" value="ws://localhost:21213/" /></label>
+
+  <h3>Presentes (faixas por moedas)</h3>
+  <div class="x-row">
+    <label>🛡️ Escudo a partir de (moedas) <input type="number" id="tierShield" value="10" min="1" step="1" /></label>
+    <label>🦁 Empurra Z-4 a partir de (moedas) <input type="number" id="tierLion" value="50" min="1" step="1" /></label>
+  </div>
+  <p class="x-hint" id="tierHint">Abaixo de 10 moedas: impulso (nível Rosa). De 10 a 49: impulso + escudo. 50 ou mais: impulso + escudo + empurra os rivais pro Z-4. O nome do presente que aparece na tela é o nome real do TikTok.</p>
+
+  <h3 class="test-only">Modo teste</h3>
+  <label class="x-check test-only"><input type="checkbox" id="botOn" checked /> Chat Bot automático (torcedores simulados)</label>
+  <p class="x-hint test-only">O Simulador de Live (painel de baixo) e o Chat Bot só aparecem no modo "Só testar". Na live de verdade ficam desligados. Tecla S abre/fecha estes ajustes.</p>
+
+  <h3>Som</h3>
+  <label class="x-check"><input type="checkbox" id="soundOn" /> Som ligado (o mesmo do botão SOM)</label>
+
+  <h3>Depuração</h3>
+  <label class="x-check"><input type="checkbox" id="logOn" /> Log de eventos (últimos 20)</label>
+  <div class="x-log" id="log" hidden aria-live="off"><p>Nenhum evento ainda.</p></div>
+
+  <h3>Partida</h3>
+  <div class="x-row">
+    <button class="x-btn x-btn--ghost" id="resetRound" type="button">Recomeçar rodada</button>
+    <button class="x-btn x-btn--ghost" id="resetMvp" type="button">Zerar MVP e curtidas</button>
+  </div>
+  <p class="x-hint">As opções ficam salvas neste aparelho.</p>
+
+  <h3>Como usar</h3>
+  <ol>
+    <li>Na tela de entrada, preencha seu @ e a chave do Euler Stream e toque em <b>Conectar à live e começar</b>.</li>
+    <li>No PC, dá para usar o TikFinity (<a href="https://tikfinity.zerody.one" target="_blank" rel="noopener">tikfinity.zerody.one</a>) e clicar em <b>Conectar ao TikFinity</b>.</li>
+    <li>Quem comenta a sigla (FLA, COR, PAL…) ou o nome do time faz ele subir. A cada 10 curtidas o time do torcedor sobe; 50 curtidas ativam o turbo.</li>
+    <li>Inicie a LIVE.</li>
+  </ol>
+</aside>
+
+<div class="x-toast" id="toast" role="status" hidden></div>
+
+<div class="x-entry" id="entry" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="x-entry__inner">
+    <h1 id="entryTitle"><span class="x-em">⚽</span> <span class="x-grad">FUGA DO Z-4</span> <span class="x-em">🚨</span></h1>
+    <p class="x-entry__sub">Os clubes estão caindo para a zona de rebaixamento! Comente a sigla do seu time para ele subir. Curtidas também ajudam.</p>
+    <form class="x-card" id="entryForm" autocomplete="off">
+      <label>Seu @ do TikTok
+        <span class="x-field"><input type="text" id="euUser" placeholder="seu_usuario" autocapitalize="off" spellcheck="false" /></span>
+      </label>
+      <label>Chave da API do Euler Stream
+        <span class="x-field"><input type="password" id="euKey" placeholder="euler_..." autocapitalize="off" spellcheck="false" /><button class="x-eye" id="eye" type="button" aria-label="Mostrar chave" aria-pressed="false">👁</button></span>
+      </label>
+      <button class="x-go" id="euGo" type="submit">🔗 Conectar à live e começar</button>
+      <p class="x-entry__status" id="entryStatus" role="status"></p>
+    </form>
+    <button class="x-test" id="justTest" type="button">▶ Só testar (sem live)</button>
+    <button class="x-alt" id="useTf" type="button">Usar TikFinity em vez disso</button>
+    <p class="x-entry__note">Seu @ e a chave ficam salvos só neste aparelho.</p>
+  </div>
+</div>
+
+<div id="err" hidden></div>
+<script>window.addEventListener('error',function(e){var b=document.getElementById('err');if(b){b.hidden=false;b.textContent='Erro: '+(e.message||e);}});</script>
+<script src="js/game.js?v=1"></script>
+<script src="js/live.js?v=1"></script>
+<script>if("serviceWorker" in navigator && location.protocol === "https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=1",{scope:"./"}).catch(function(){});});}</script>
+</body>
+</html>
