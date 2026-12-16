@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<title>Fuga do Z-4 · Brasileirão Interativo</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0f1a;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#lk{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#22305a,#0b0f1a 70%)}
+#lk[hidden]{display:none}
+.bx{width:min(86vw,340px);padding:26px 22px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff2a;box-shadow:0 20px 60px #0008;text-align:center}
+h1{margin:0 0 4px;font-size:22px}p{margin:0 0 18px;opacity:.7;font-size:14px}
+input[type=password]{width:100%;box-sizing:border-box;font-size:26px;letter-spacing:8px;text-align:center;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:#0006;color:#fff;outline:none}
+input[type=password]:focus{border-color:#ffd34d}
+label{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 16px;font-size:15px}
+label input{width:20px;height:20px;accent-color:#ffd34d}
+button{width:100%;font-size:18px;font-weight:700;padding:13px;border:0;border-radius:12px;background:#ffd34d;color:#1a1200}
+button:disabled{opacity:.6}#er{min-height:20px;margin-top:10px;color:#ff7a7a;font-size:14px}
+</style></head><body>
+<div id="lk" hidden><form class="bx" id="fm" autocomplete="off">
+<h1>🔒 Fuga do Z-4 · Brasileirão Interativo</h1><p>Digite a senha para abrir o jogo</p>
+<input id="pw" type="password" inputmode="numeric" autocomplete="current-password" required>
+<label><input id="rm" type="checkbox" checked> Lembrar senha</label>
+<button id="go">Entrar</button><div id="er"></div></form></div>
+<script>
+(async()=>{
+const K='edp-jogos-chave',ITER=250000,SALT=new TextEncoder().encode('edpbro1984-jogos-v1');
+const $=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),to64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+let enc=null;
+async function getEnc(){if(!enc){const r=await fetch('app.enc',{cache:'no-store'});enc=b64((await r.text()).trim());}return enc;}
+async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return crypto.subtle.deriveBits({name:'PBKDF2',salt:SALT,iterations:ITER,hash:'SHA-256'},base,256);}
+async function open(raw){const d=await getEnc(),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12));return new TextDecoder().decode(pt);}
+function run(html){document.open();document.write(html);document.close();}
+const saved=localStorage.getItem(K)||sessionStorage.getItem(K);
+if(saved){try{run(await open(b64(saved)));return;}catch(e){localStorage.removeItem(K);sessionStorage.removeItem(K);}}
+$('lk').hidden=false;$('pw').focus();
+$('fm').onsubmit=async ev=>{ev.preventDefault();$('go').disabled=true;$('er').textContent='Abrindo…';
+  try{const raw=await derive($('pw').value.trim());const html=await open(raw);const s=to64(raw);
+    if($('rm').checked)localStorage.setItem(K,s);else sessionStorage.setItem(K,s);run(html);}
+  catch(e){$('er').textContent=enc?'Senha incorreta':'Sem conexão. Tente de novo.';$('go').disabled=false;$('pw').select();}};
+})();
+</script></body></html>
